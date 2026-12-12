@@ -24,14 +24,12 @@ a.item.off{opacity:.45;pointer-events:none}a.item.off i{color:var(--mut)}
 <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px"><span style="background:#fff;border-radius:10px;padding:8px 10px;display:flex"><img src="fea_logo.png" alt="King Abdulaziz University" style="height:84px;display:block"></span><span style="line-height:1.5"><b style="font-size:15px">Faculty of Economics and Administration</b><br><span style="color:var(--mut);font-size:14px">Department of Finance</span></span></div>
 <div class="kick">FIN 424 · Portfolio Management</div>
 <h1>Saudi Portfolio Project</h1>
-<p class="sub">SAR 100,000 in five Saudi stocks, bought on 22 October 2026 and sold on 3 December 2026. The report, the supporting Excel files and the interactive deck.</p>
+<p class="sub">SAR 100,000 in five Saudi stocks, bought on 22 October 2026 and sold on 3 December 2026. The report, the supporting Excel file and the interactive presentation.</p>
 <div class="list">
  <a class="item" href="report.pdf"><div><b>Final report</b><span>PDF · APA style, with appendices</span></div><i>Open ↗</i></a>
- <a class="item" href="FIN424-Group-7-Final-Report.docx"><div><b>Final report (Word)</b><span>The submitted Word version</span></div><i>Download ↓</i></a>
  <a class="item" href="FIN424-Group-7-Supporting-Analysis.xlsx"><div><b>Supporting analysis workbook</b><span>Excel · 19 sheets: daily values, attribution, performance, frontier, ratios, beta and risk</span></div><i>Download ↓</i></a>
- <a class="item" href="index.html"><div><b>Interactive deck</b><span>The presentation, with the replay and the weight simulator</span></div><i>Open ↗</i></a>
+ <a class="item" href="index.html"><div><b>Interactive presentation</b><span>The presentation, with the replay and the weight simulator</span></div><i>Open ↗</i></a>
 </div>
-<p class="foot">Sources: Saudi Exchange (Tadawul), Argaam, company annual reports, SAMA.</p>
 <script>
 document.querySelectorAll('a.item').forEach(a=>{if(a.getAttribute('href')==='index.html')return;fetch(a.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{a.classList.add('off');a.querySelector('i').textContent='Coming soon'})});
 </script>
