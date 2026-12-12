@@ -374,13 +374,14 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
 .e5n{font-size:2.3vh;font-weight:700}.e5g{font-size:7vh;font-weight:800;padding:.6vh 1.6vw;border-radius:14px;line-height:1.1}.e5s{font-size:1.8vh;color:var(--mut)}
 @media (max-width:820px){.esg5{grid-template-columns:1fr 1fr}.e5n{font-size:3.6vw}.e5g{font-size:9vw}.e5s{font-size:3vw}}
 
-#stocks .fc .esgl{font-size:1.5vh;color:#9fb3d6;margin-top:.5vh;line-height:1.35;display:flex;gap:.4vw;align-items:baseline}
-#stocks .fc .esgl span{font-size:1.2vh;font-weight:800;letter-spacing:.08em;color:#3ccf91;border:1px solid rgba(60,207,145,.45);border-radius:5px;padding:0 .3vw;flex:none}
-@media (max-width:820px){#stocks .fc .esgl{font-size:3vw}#stocks .fc .esgl span{font-size:2.4vw;padding:0 1vw}}
-#stocks .fc .cdesc{font-size:1.85vh!important}
-#stocks .fc .esgl{white-space:nowrap}
-#stocks .fc .esgl{white-space:normal;font-size:1.5vh}
-#stocks .fc .w{font-size:4.6vh!important}
+.e5{cursor:pointer;transition:border-color .2s,transform .2s}.e5:hover{transform:translateY(-.4vh)}.e5.act{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.e5c{font-size:1.4vh;color:var(--gold)}
+#esgDet{min-height:20vh}
+.esgD{display:grid;grid-template-columns:auto auto 1fr;gap:1.6vw;align-items:center;padding:2vh 1.6vw}
+.esgDh{display:flex;flex-direction:column;gap:.4vh}.esgDh b{font-size:2.6vh;color:var(--gold)}.esgDh span{font-size:1.5vh}
+.esgDg{display:flex;gap:1vw}.esgD .eb{display:flex;flex-direction:column;align-items:center;gap:.4vh}.esgD .eb span{font-size:1.4vh;color:var(--mut)}.esgD .eb .gr{font-size:2.4vh;min-width:4vw}
+.esgDt p{margin:0 0 .8vh;font-size:1.9vh;line-height:1.45}.esgDt p:last-child{margin:0;color:#b9c6de}
+@media (max-width:820px){.esgD{grid-template-columns:1fr}.esgDg{justify-content:space-between}.esgD .eb .gr{font-size:4vw;min-width:13vw}.esgD .eb span{font-size:2.6vw}.esgDt p{font-size:3.3vw}.esgDh b{font-size:4.4vw}.e5c{font-size:2.8vw}}
 </style>
 </head>
 <body>
@@ -908,16 +909,15 @@ const fs=h=>Math.max(11,Math.min(h*0.032,22));
 const grow=(r,attr,val,delay)=>setTimeout(()=>{r.style.transition='all .9s';for(const k in attr)r.setAttribute(k,attr[k])},delay||60);
 
 /* --- 3 stocks: flip cards --- */
-const ESGL=['Good governance, but no sustainability report and rising emissions.','Publishes a sustainability report, but board governance has weakened since 2022.','Our best ESG profile, led by patient care and improving governance.','A mostly independent board, but a small regulatory fine and no emissions data.','Governance improved fast since listing; little environmental disclosure.'];
-const WHY=['Strongest growth: ROE up to 48.5%.','Most stable: highest ROE and lowest beta (0.61).','Defensive, but debt is rising, so not 25%.','Strong results, but the price trend was still down.','41% net margin, but a short listing history.'];
+const WHY=['Strongest growth: ROE 14.9% → 48.5% since 2022.','Most stable: highest ROE and lowest beta (0.61).','Defensive, but debt is rising, so not 25%.','Strong results, but the price trend was still down.','41% net margin, but a short listing history.'];
 const ST=[
- ['Electrical Industries','Capital Goods','25%','Riyadh Cables','Power-grid demand and a 27% margin; down a third since April while profits rose.',[1.139,'40.0%','13%','27.4%','19.8','1.00','2,419 @ 10.38','SAR 0','SAR 25,097.85']],
+ ['Electrical Industries','Capital Goods','25%','Riyadh Cables','27% net margin, debt to equity down to 1.00, power-grid demand. Down a third since April while profits kept rising.',[1.139,'40.0%','13%','27.4%','19.8','1.00','2,419 @ 10.38','SAR 0','SAR 25,097.85']],
  ['Jarir Marketing','Consumer Discretionary','25%','Extra','About 2.5× Extra\'s return on equity, low beta, cash sales and quarterly dividends.',[0.613,'18.8%','17%','9.2%','14.6','1.51','1,547 @ 16.24','SAR 464.10','SAR 25,130.30']],
  ['Dr. Sulaiman Al Habib','Health Care','20%','Mouwasat','Sector leader with defensive demand; profits still growing. Debt rising, so a smaller weight.',[0.895,'23.3%','22%','17.5%','37.5','1.75','95 @ 208.31','SAR 130.15','SAR 19,789.64']],
  ['GO Telecom','Telecom','15%','STC','Revenue growth about 45% a year, debt almost gone, cheaper than STC on P/E.',[0.941,'39.4%','7%','13.5%','11.3','0.75','217 @ 69.09','SAR 0','SAR 14,992.96']],
- ['SAL Saudi Logistics','Transportation','15%','Saudi Ground Services','The largest air-cargo handler: 41% net margin, 43% ROE.',[1.086,'31.3%','20%','40.9%','18.4','1.30','98 @ 152.95','SAR 212.66','SAR 14,988.75']]];
+ ['SAL Saudi Logistics','Transportation','15%','Saudi Ground Services','The Kingdom\'s largest air-cargo handler, 41% net margin and 43% return on equity.',[1.086,'31.3%','20%','40.9%','18.4','1.30','98 @ 152.95','SAR 212.66','SAR 14,988.75']]];
 document.getElementById('stocks').innerHTML=ST.map((s,i)=>{const b=s[5],r=X.stock_r[KEYS[i]];return `<div class="flip" tabindex="0"><div class="in">
- <div class="fc card"><div class="sec">${s[1]}</div><div class="nm">${s[0]}</div><div class="esgl"><span>ESG</span>${ESGL[i]}</div><div class="w gold">${s[2]}</div><div class="why">${WHY[i]}</div><div class="bar"><i style="width:${parseInt(s[2])*4}%"></i></div><p class="cdesc">${s[4]}</p><div class="kv"><span>Main competitor</span><b style="font-size:1.8vh">${s[3]}</b></div><div class="kv"><span>Shares @ price</span><b style="font-size:1.8vh;white-space:nowrap">${b[6]}</b></div><div class="kv"><span>Total cost</span><b style="font-size:1.8vh;white-space:nowrap">${b[8]}</b></div><div class="hintc" style="margin-top:1vh">Click for stock profile ↻</div></div>
+ <div class="fc card"><div class="sec">${s[1]}</div><div class="nm">${s[0]}</div><div class="w gold">${s[2]}</div><div class="why">${WHY[i]}</div><div class="bar"><i style="width:${parseInt(s[2])*4}%"></i></div><p class="cdesc">${s[4]}</p><div class="kv"><span>Main competitor</span><b style="font-size:1.8vh">${s[3]}</b></div><div class="kv"><span>Shares @ price</span><b style="font-size:1.8vh;white-space:nowrap">${b[6]}</b></div><div class="kv"><span>Total cost</span><b style="font-size:1.8vh;white-space:nowrap">${b[8]}</b></div><div class="hintc" style="margin-top:1vh">Click for stock profile ↻</div></div>
  <div class="fc card bk"><div class="sec">${s[1]}<span class="sp">Stock profile</span></div><div class="nm">${s[0]}</div>
   <div class="kv"><span>Beta</span><b>${b[0].toFixed(3)}</b></div><div class="kv"><span>Annual σ</span><b>${b[1]}</b></div><div class="kv"><span>R² · moves with TASI</span><b>${b[2]}</b></div>
   <div class="kv"><span>Net margin 2025</span><b>${b[3]}</b></div><div class="kv"><span>P/E 2025</span><b>${b[4]}</b></div><div class="kv"><span>Debt to equity</span><b>${b[5]}</b></div>
@@ -987,9 +987,18 @@ const ESG=[['Al Habib','FY2025','B','B−','B+','B+','The strongest ESG profile 
  ['GO Telecom','–','Not rated','–','–','–','6 of 9 directors are independent; fined SAR 178,000 by the regulator']];
 const ESGK={EIC:2,JARIR:1,HABIB:0,GO:4,SAL:3};function esgStrip(e){const box=(l,g)=>`<div class="eb"><span>${l}</span><b class="gr ${gcls(g)}">${g}</b></div>`;return `<div class="esgS"><div class="esgT"><b>ESG rating</b><small>Refinitiv (LSEG) ESG scores${e[1]!='–'?', '+e[1]:''} · A+ best, D− worst</small></div>${e[2]=='Not rated'?`<div class="eb wide"><b class="gr gN">Not rated by Refinitiv</b></div>`:box('Overall',e[2])+box('Environment',e[3])+box('Social',e[4])+box('Governance',e[5])}<p>${e[6]}.</p></div>`}
 const gcls=g=>g[0]=='A'?'gA':g[0]=='B'?'gB':g[0]=='C'?'gC':g[0]=='D'?'gD':'gN';
+const ESGD={'Al Habib':['Social is its strongest pillar (B+), and governance improved to B+.','The best ESG profile in our portfolio. Rising debt for new hospitals is a financial risk, not an ESG one.'],
+ 'Jarir':['Publishes a GRI-based sustainability report, but governance slipped from B in 2022 to C in 2024.','Environment and social are both C−, so these are the areas where it lags.'],
+ 'Electrical Ind.':['Governance is its strongest pillar (B), but environment is the weakest (D−) and it has no sustainability report.','Emissions rose with production, so the environment is the main area to improve.'],
+ 'SAL':['The weakest score in the portfolio, mainly because it only listed in late 2023 and has a short disclosure record.','Governance improved quickly, from D to B−, after listing. Environment (D) is still the gap for an air-cargo operator.'],
+ 'GO Telecom':['Not covered by the rating provider, so we reviewed its disclosures ourselves.','Six of nine board members are independent; the regulator fined it SAR 178,000 for three violations; no emissions data is reported.']};
+function esgDet(i){document.querySelectorAll('.e5').forEach((c,k)=>c.classList.toggle('act',k==i));const e=ESG[i],d=ESGD[e[0]];
+ const box=(l,g)=>`<div class="eb"><span>${l}</span><b class="gr ${gcls(g)}">${g}</b></div>`;
+ document.getElementById('esgDet').innerHTML=`<div class="card esgD"><div class="esgDh"><b>${e[0]}</b><span class="mut">${e[1]!='–'?e[1]:''}</span></div>${e[2]=='Not rated'?'':`<div class="esgDg">${box('Overall',e[2])+box('Environment',e[3])+box('Social',e[4])+box('Governance',e[5])}</div>`}<div class="esgDt"><p>${d[0]}</p><p>${d[1]}</p></div></div>`}
 function pfESG(){const SH={'Al Habib':'Strongest profile','Jarir':'Has a sustainability report','Electrical Ind.':'No sustainability report','SAL':'Newly listed in 2023','GO Telecom':'Not covered'};
- return `<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh"><div class="esg5">${ESG.map(e=>`<div class="card e5"><span class="e5n">${e[0]}</span><b class="e5g ${gcls(e[2])}">${e[2]=='Not rated'?'–':e[2]}</b><span class="e5s">${e[2]=='Not rated'?'Not rated':SH[e[0]]}</span></div>`).join('')}</div>
- <div class="ta-note"><b>No ESG issue changed our decision.</b> None of the rated companies has an ESG controversy; low scores mostly reflect limited disclosure.<br><span class="mut">Source: Refinitiv (LSEG) ESG scores, A+ best to D−.</span></div></div>`}
+ setTimeout(()=>document.querySelectorAll('.e5').forEach((c,i)=>c.onclick=()=>esgDet(i)),0);
+ return `<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.4vh"><div class="esg5">${ESG.map(e=>`<div class="card e5"><span class="e5n">${e[0]}</span><b class="e5g ${gcls(e[2])}">${e[2]=='Not rated'?'–':e[2]}</b><span class="e5s">${e[2]=='Not rated'?'Not rated':SH[e[0]]}</span><span class="e5c">Details ›</span></div>`).join('')}</div>
+ <div id="esgDet"><div class="ta-note"><b>No ESG issue changed our decision.</b> None of the rated companies has an ESG controversy; low scores mostly reflect limited disclosure. Click a company for details.<br><span class="mut">Source: Refinitiv (LSEG) ESG scores, A+ best to D−.</span></div></div></div>`}
 function pfOverview(){const col=v=>v>=0?C.green:C.red;
  return `<div class="card pfhm" style="flex:1;display:flex;flex-direction:column;min-height:0"><table class="t hm"><tr><th>Company vs competitor</th>${RAT.map(r=>`<th>${r[0].replace(' (lower = cheaper)','')}</th>`).join('')}<th>Wins</th><th>6-week return</th></tr>
  ${PF.map((p,i)=>`<tr data-i="${i+1}"><td><b>${p.us}</b> <span class="mut">vs ${p.them}</span></td>${RAT.map((r,j)=>`<td class="${win(p,j)?'hw':'hl'}">${fmtR(r[1],p.v[j][0])}<small>${fmtR(r[1],p.v[j][1])}</small></td>`).join('')}<td class="hwins">${wins(p)}/8</td><td style="color:${col(X.stock_r[p.k])};font-weight:700">${fmtP(X.stock_r[p.k])}</td></tr>`).join('')}</table>
@@ -1034,7 +1043,7 @@ function taShow(i){document.querySelectorAll('#taTabs button').forEach((b,k)=>b.
 document.getElementById('taTabs').innerHTML=['All five',...TA.map(t=>t.n),'Summary'].map(t=>`<button>${t}</button>`).join('');
 document.querySelectorAll('#taTabs button').forEach((b,i)=>b.onclick=()=>taShow(i));taShow(0);
 
-document.getElementById('pfTabs').innerHTML=['Overview',...PF.map(p=>p.us)].map((t,i)=>`<button>${t}</button>`).join('');
+document.getElementById('pfTabs').innerHTML=['Overview',...PF.map(p=>p.us),'ESG'].map((t,i)=>`<button>${t}</button>`).join('');
 document.querySelectorAll('#pfTabs button').forEach((b,i)=>b.onclick=()=>pfShow(i));pfShow(0);
 
 /* --- correlation heatmap --- */
