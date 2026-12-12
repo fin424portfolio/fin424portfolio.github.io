@@ -325,19 +325,13 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
 .ta-note{margin-top:2vh;font-size:1.9vh;line-height:1.5;border-left:3px solid var(--gold);padding-left:1vw}
 @media (max-width:820px){.ta-wrap{flex-direction:column}.ta-img{flex:none;height:32vh}.ta-b p{font-size:3.2vw}.ta-b b{font-size:3.8vw}.ta-cap{font-size:2.6vw}.vd{font-size:3vw}.ta-sum{font-size:2.8vw}.ta-note{font-size:3vw}}
 
-/* round 6: weights bar */
-.wbar{display:flex;gap:3px;height:5.2vh;margin-top:1.6vh;border-radius:10px;overflow:hidden}
-.wbar button{border:0;cursor:pointer;color:#0b1730;display:flex;align-items:center;justify-content:center;gap:.6vw;font-size:1.8vh;transition:opacity .2s,filter .2s;padding:0 .4vw;min-width:0}
-.wbar button b{font-size:2.1vh;font-weight:800}.wbar button span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wbar.sel button{opacity:.35}.wbar.sel button.act{opacity:1;filter:brightness(1.08)}
-.wwhy{min-height:3.4vh;margin-top:1vh;font-size:2vh;line-height:1.5}
-#stocks{margin-top:1.4vh!important}
-#stocks .flip{transition:opacity .25s,transform .25s}
-#stocks .flip.dim{opacity:.35}#stocks .flip.hl{transform:translateY(-.6vh)}#stocks .flip.hl .fc{box-shadow:0 0 0 2px var(--gold)}
-@media (max-width:820px){.wbar{height:6vh}.wbar button span{display:none}.wbar button b{font-size:3.4vw}.wwhy{font-size:3.4vw}}
 #stocks .fc .bar{display:none}
 #stocks .fc .w{font-size:5.2vh!important;margin:.4vh 0!important;line-height:1.1}
 #stocks .fc .cdesc{font-size:1.95vh!important;line-height:1.45!important}
+
+#stocks .fc .why{font-size:1.6vh;line-height:1.35;color:var(--mut);margin:-.2vh 0 .8vh;font-style:italic}
+#stocks{margin-top:2.4vh}
+@media (max-width:820px){#stocks .fc .why{font-size:3.2vw}}
 </style>
 </head>
 <body>
@@ -366,7 +360,6 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
  <div class="kick">What we bought</div>
  <h2>The five stocks we chose to buy</h2>
  <p class="sub">One stock from each of five sectors. We compare each with its main competitor on the next slides. <span class="gold">Click a card to see its stock profile.</span></p>
- <div class="wbar" id="wbar"></div><div class="wwhy" id="wwhy"><span class="mut">Click a segment to see why each stock got its weight.</span></div>
  <div class="row grow flips" id="stocks" style="margin-top:2.4vh;min-height:0"></div>
 </section>
 
@@ -866,6 +859,7 @@ const fs=h=>Math.max(11,Math.min(h*0.032,22));
 const grow=(r,attr,val,delay)=>setTimeout(()=>{r.style.transition='all .9s';for(const k in attr)r.setAttribute(k,attr[k])},delay||60);
 
 /* --- 3 stocks: flip cards --- */
+const WHY=['Strongest growth: ROE 14.9% → 48.5% since 2022.','Most stable: highest ROE and lowest beta (0.61).','Defensive, but debt is rising, so not 25%.','Strong results, but the price trend was still down.','41% net margin, but a short listing history.'];
 const ST=[
  ['Electrical Industries','Capital Goods','25%','Riyadh Cables','27% net margin, debt to equity down to 1.00, power-grid demand. Down a third since April while profits kept rising.',[1.139,'40.0%','13%','27.4%','19.8','1.00','2,419 @ 10.38','SAR 0','SAR 25,097.85']],
  ['Jarir Marketing','Consumer Discretionary','25%','Extra','About 2.5× Extra\'s return on equity, low beta, cash sales and quarterly dividends.',[0.613,'18.8%','17%','9.2%','14.6','1.51','1,547 @ 16.24','SAR 464.10','SAR 25,130.30']],
@@ -873,23 +867,12 @@ const ST=[
  ['GO Telecom','Telecom','15%','STC','Revenue growth about 45% a year, debt almost gone, cheaper than STC on P/E.',[0.941,'39.4%','7%','13.5%','11.3','0.75','217 @ 69.09','SAR 0','SAR 14,992.96']],
  ['SAL Saudi Logistics','Transportation','15%','Saudi Ground Services','The Kingdom\'s largest air-cargo handler, 41% net margin and 43% return on equity.',[1.086,'31.3%','20%','40.9%','18.4','1.30','98 @ 152.95','SAR 212.66','SAR 14,988.75']]];
 document.getElementById('stocks').innerHTML=ST.map((s,i)=>{const b=s[5],r=X.stock_r[KEYS[i]];return `<div class="flip" tabindex="0"><div class="in">
- <div class="fc card"><div class="sec">${s[1]}</div><div class="nm">${s[0]}</div><div class="w gold">${s[2]}</div><div class="bar"><i style="width:${parseInt(s[2])*4}%"></i></div><p class="cdesc">${s[4]}</p><div class="kv"><span>Main competitor</span><b style="font-size:1.8vh">${s[3]}</b></div><div class="kv"><span>Shares @ price</span><b style="font-size:1.8vh;white-space:nowrap">${b[6]}</b></div><div class="kv"><span>Total cost</span><b style="font-size:1.8vh;white-space:nowrap">${b[8]}</b></div><div class="hintc" style="margin-top:1vh">Click for stock profile ↻</div></div>
+ <div class="fc card"><div class="sec">${s[1]}</div><div class="nm">${s[0]}</div><div class="w gold">${s[2]}</div><div class="why">${WHY[i]}</div><div class="bar"><i style="width:${parseInt(s[2])*4}%"></i></div><p class="cdesc">${s[4]}</p><div class="kv"><span>Main competitor</span><b style="font-size:1.8vh">${s[3]}</b></div><div class="kv"><span>Shares @ price</span><b style="font-size:1.8vh;white-space:nowrap">${b[6]}</b></div><div class="kv"><span>Total cost</span><b style="font-size:1.8vh;white-space:nowrap">${b[8]}</b></div><div class="hintc" style="margin-top:1vh">Click for stock profile ↻</div></div>
  <div class="fc card bk"><div class="sec">${s[1]}<span class="sp">Stock profile</span></div><div class="nm">${s[0]}</div>
   <div class="kv"><span>Beta</span><b>${b[0].toFixed(3)}</b></div><div class="kv"><span>Annual σ</span><b>${b[1]}</b></div><div class="kv"><span>R² · moves with TASI</span><b>${b[2]}</b></div>
   <div class="kv"><span>Net margin 2025</span><b>${b[3]}</b></div><div class="kv"><span>P/E 2025</span><b>${b[4]}</b></div><div class="kv"><span>Debt to equity</span><b>${b[5]}</b></div>
   <div class="kv"><span>Dividends received</span><b>${b[7]}</b></div><div class="kv"><span>Price return, 6 weeks</span><b style="color:${r>=0?C.green:C.red}">${fmtP(r)}</b></div></div></div></div>`}).join('');
 
-const WW=[['Electrical Ind.',25.10,'Strongest growth story: ROE up from 14.9% in 2022 to 48.5%, while debt to equity fell from 1.65 to 1.00.'],
- ['Jarir',25.13,'Most stable: the highest ROE (59.5%, about 2.5× Extra) and the lowest beta (0.61).'],
- ['Al Habib',19.79,'Defensive holding, but debt to equity rose from 1.06 to 1.75, so 20%, not 25%.'],
- ['GO Telecom',14.99,'Strong results, but its price trend was still down.'],
- ['SAL',14.99,'41% net margin, but a short listing history and one main activity.']];
-document.getElementById('wbar').innerHTML=WW.map((w,i)=>`<button style="flex:${w[1]};background:${SC[i]}"><b>${Math.round(w[1])}%</b><span>${w[0]}</span></button>`).join('');
-function wSel(i){const bs=document.querySelectorAll('#wbar button'),cs=document.querySelectorAll('#stocks .flip');const on=bs[i].classList.contains('act');
- bs.forEach((b,k)=>b.classList.toggle('act',!on&&k==i));document.getElementById('wbar').classList.toggle('sel',!on);
- cs.forEach((c,k)=>{c.classList.toggle('hl',!on&&k==i);c.classList.toggle('dim',!on&&k!=i)});
- document.getElementById('wwhy').innerHTML=on?'<span class="mut">Click a segment to see why each stock got its weight.</span>':`<b style="color:${SC[i]}">${Math.round(WW[i][1])}% · ${WW[i][0]}</b> ${WW[i][2]}`}
-document.querySelectorAll('#wbar button').forEach((b,i)=>b.onclick=()=>wSel(i));
 const EXP=[
  ['Electrical Industries','25%','ROE 48.5% vs 32.8%','Profits rising, yet the price was down a third: a quality stock on sale.','EIC','Riyadh Cables',['Q3 profit SAR 178M, 19% below the ANB Capital forecast (SAR 220M), and down from SAR 211.5M in Q2.','The company cited project delays and higher shipping and insurance costs. The stock fell 10% on 22 Oct.','Its long-term trend had already broken (Death Cross, 13 Oct).']],
  ['Jarir','25%','ROE 59.5% vs 23.9%','The highest ROE of the five and the lowest beta: our defensive anchor.','JARIR','Extra',['19 Nov: ZATCA announced a 15% minimum top-up tax from 2027.','23 Nov: Jarir said it could cost about SAR 130M a year (11% of profit). −8.0% in one day, an abnormal return of −7.9%.','Meanwhile Extra rose 23.9%.']],
