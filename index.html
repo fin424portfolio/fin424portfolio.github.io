@@ -430,7 +430,7 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
   <div class="card riskL" style="width:34vw;display:flex;flex-direction:column;gap:1.6vh">
    <div><div class="mut" style="font-size:1.8vh">Risk with no diversification (all correlations = 1)</div><div style="display:flex;align-items:center;gap:1vw"><div class="bar grow" style="height:3.2vh"><i id="r1" style="width:0;background:var(--grey);transition:width 1.2s"></i></div><b style="font-size:3.4vh;width:9vw">29.95%</b></div></div>
    <div><div class="mut" style="font-size:1.8vh">Our portfolio's actual risk (σp)</div><div style="display:flex;align-items:center;gap:1vw"><div class="bar grow" style="height:3.2vh"><i id="r2" style="width:0;background:var(--blue);transition:width 1.2s .4s"></i></div><b style="font-size:3.4vh;width:9vw" class="blue">18.89%</b></div></div>
-   <div class="row" style="gap:1vw"><div class="tile"><div class="t">Diversification effect</div><div class="v pos">37% lower</div><div class="c mut">than the stocks' average (18.89 vs 29.95)</div></div><div class="tile"><div class="t">Portfolio beta</div><div class="v">0.92</div><div class="c mut">TASI moves 1% → we move ≈0.92%</div></div></div>
+   <div class="row" style="gap:1vw"><div class="tile"><div class="t">Diversification effect</div><div class="v pos">37% lower</div><div class="c mut">than with no diversification (18.89 vs 29.95)</div></div><div class="tile"><div class="t">Portfolio beta</div><div class="v">0.92</div><div class="c mut">TASI moves 1% → we move ≈0.92%</div></div></div>
    <div class="corrbox grow"><div class="mut" style="font-size:1.6vh;margin-bottom:.6vh">Correlation between our stocks: only 0.15 to 0.30, so their ups and downs partly cancel out</div><div id="corrHM"></div><p class="mut" style="font-size:1.35vh;margin-top:.5vh">Daily returns, Nov 2023 – Nov 2026 (748 days)</p></div>
   </div>
   <div class="card grow" style="display:flex;flex-direction:column;justify-content:center">
@@ -1211,7 +1211,7 @@ document.querySelectorAll('#sliders input').forEach(el=>el.oninput=e=>{WTS[+e.ta
 document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{WTS=PRE[b.dataset.k].slice();document.querySelectorAll('#sliders input').forEach((el,j)=>el.value=WTS[j]);document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('act'));b.classList.add('act');updW()});
 
 /* --- speaker panel --- */
-const SPK_NAMES=['Speaker 1','Speaker 2','Speaker 3','Speaker 4','Speaker 5'];
+const SPK_NAMES=['Muwaffaq Khalaf','Khalid Aldawsari','Ahmed Alzahrani','Hazem Niaz','Mohamed Bahobeshi'];
 const SPK_PARTS=['What we bought and our companies','Risk and technical analysis','The replay and the result','Why it happened','What if, and what we learned'];
 function handoff(a,b){const p=+a.dataset.spk,q=+b.dataset.spk;if(!q||!p||p==q)return;let o=document.getElementById('handoff');if(!o){o=document.createElement('div');o.id='handoff';o.onclick=()=>o.classList.remove('on');document.body.appendChild(o)}
  o.innerHTML=`<div class="ho-k">Part ${q} of 5</div><div class="ho-n">${SPK_NAMES[q-1]}</div><div class="ho-p">${SPK_PARTS[q-1]}</div>`;o.classList.remove('on');void o.offsetWidth;o.classList.add('on');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on'),2200)}
