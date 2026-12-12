@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saudi Portfolio Project · Files</title>
+<style>
+:root{--bg:#0a1730;--card:#13284f;--line:#243a66;--tx:#eef2f8;--mut:#93a3c0;--gold:#f2b84b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(1000px 600px at 85% -10%,#18306a 0%,transparent 60%),var(--bg);color:var(--tx);font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;padding:7vh 6vw}
+.kick{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.1;margin-bottom:10px}
+p.sub{color:var(--mut);font-size:17px;max-width:640px;line-height:1.5;margin-bottom:34px}
+.list{display:grid;gap:14px;max-width:760px}
+a.item{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--tx);text-decoration:none;transition:border-color .2s}
+a.item:hover{border-color:var(--gold)}
+a.item b{display:block;font-size:18px;margin-bottom:4px}a.item span{color:var(--mut);font-size:14px}
+a.item i{font-style:normal;color:var(--gold);font-weight:700;white-space:nowrap}
+a.item.off{opacity:.45;pointer-events:none}a.item.off i{color:var(--mut)}
+.foot{margin-top:40px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div style="display:flex;align-items:center;gap:16px;margin-bottom:22px"><span style="background:#fff;border-radius:10px;padding:8px 10px;display:flex"><img src="fea_logo.png" alt="King Abdulaziz University" style="height:84px;display:block"></span><span style="line-height:1.5"><b style="font-size:15px">Faculty of Economics and Administration</b><br><span style="color:var(--mut);font-size:14px">Department of Finance</span></span></div>
+<div class="kick">FIN 424 · Portfolio Management</div>
+<h1>Saudi Portfolio Project</h1>
+<p class="sub">SAR 100,000 in five Saudi stocks, bought on 22 October 2026 and sold on 3 December 2026. The report, the supporting Excel files and the interactive deck.</p>
+<div class="list">
+ <a class="item" href="report.pdf"><div><b>Final report</b><span>PDF · APA style, with appendices</span></div><i>Open ↗</i></a>
+ <a class="item" href="FIN424-Group-7-Final-Report.docx"><div><b>Final report (Word)</b><span>The submitted Word version</span></div><i>Download ↓</i></a>
+ <a class="item" href="FIN424-Group-7-Supporting-Analysis.xlsx"><div><b>Supporting analysis workbook</b><span>Excel · 19 sheets: daily values, attribution, performance, frontier, ratios, beta and risk</span></div><i>Download ↓</i></a>
+ <a class="item" href="index.html"><div><b>Interactive deck</b><span>The presentation, with the replay and the weight simulator</span></div><i>Open ↗</i></a>
+</div>
+<p class="foot">Sources: Saudi Exchange (Tadawul), Argaam, company annual reports, SAMA.</p>
+<script>
+document.querySelectorAll('a.item').forEach(a=>{if(a.getAttribute('href')==='index.html')return;fetch(a.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{a.classList.add('off');a.querySelector('i').textContent='Coming soon'})});
+</script>
+</body>
+</html>
