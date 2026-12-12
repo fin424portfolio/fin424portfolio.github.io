@@ -961,7 +961,7 @@ const EV={0:['22 Oct · Purchase','TASI closes at its lowest level since 2021. E
 9:['4 Nov','SAL reports record Q3 results: revenue +38%, profit +28%. Share +4.2%.','pos',1],
 13:['10 Nov','Electrical Industries rebounds 5.8%.','pos',0],
 15:['12 Nov · Peak','Portfolio reaches SAR 108,819.82 (+8.82%), outperforming TASI by 2.3 points.','pos',1],
-20:['19 Nov','ZATCA announces a 15% Domestic Minimum Top-up Tax from January 2027.','neg',1],
+20:['19 Nov','ZATCA announces a 15% Domestic Minimum Top-up Tax from January 2027.','neg',0],
 22:['23 Nov','Jarir says the tax could cost about SAR 130M a year (11% of profit). Jarir −8.0%; Extra −4.5%.','neg',1],
 25:['26 Nov','Portfolio back to SAR 100,224 (+0.22%), close to our starting capital.','neg',0],
 28:['1 Dec','Electrical says the new tax has no impact (+3.0%). SAL +3.2%.','pos',0],
@@ -1009,12 +1009,12 @@ function tickerTo(e){if(e===tkCur)return;tkCur=e;const E=EV[e];const lab=documen
  const once=item(e,true)+past.map(k=>item(k,false)).join('');run.innerHTML=once+once;
  const len=run.textContent.length/2;run.style.animation='none';void run.offsetWidth;run.style.animation=`tk ${Math.max(12,len/14)}s linear infinite`}
 const STOPS=[1,9,15,20,22];let held=false;
-function holdFor(i){return EV[i]?3000:0}
+function holdFor(i){return EV[i]?5000:0}
 function stopPlay(lbl){playing=false;cancelAnimationFrame(raf);document.getElementById('play').textContent=lbl||'▶ Play'}
 function play(){held=false;if(playing){stopPlay();return}if(day>=N-1){day=0;tPos=0}playing=true;document.getElementById('play').textContent='❚❚ Pause';step()}
 function step(){if(!playing)return;const from=day,to=day+1;const dur=EV[to]&&EV[to][2]=='neg'?620:420;const t0=performance.now();
  const tick=now=>{if(!playing)return;const f=Math.min(1,(now-t0)/dur);tPos=from+f;render(tPos);if(f<1){raf=requestAnimationFrame(tick);return}day=to;render(day);
-  if(day>=N-1){stopPlay('↻ Replay');return}if(STOPS.includes(day)){held=true;stopPlay('▶ Continue');return}const h=holdFor(day);if(h)setTimeout(()=>{if(playing)step()},h);else step()};raf=requestAnimationFrame(tick)}
+  if(day>=N-1){stopPlay('↻ Replay');return}const h=holdFor(day);if(h)setTimeout(()=>{if(playing)step()},h);else step()};raf=requestAnimationFrame(tick)}
 document.getElementById('play').onclick=play;document.getElementById('scrub').oninput=e=>{held=false;if(playing)stopPlay();day=+e.target.value;tPos=day;render(day)};
 
 /* --- result --- */
