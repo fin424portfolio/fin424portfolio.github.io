@@ -379,6 +379,8 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
 @media (max-width:820px){#stocks .fc .esgl{font-size:3vw}#stocks .fc .esgl span{font-size:2.4vw;padding:0 1vw}}
 #stocks .fc .cdesc{font-size:1.85vh!important}
 #stocks .fc .esgl{white-space:nowrap}
+#stocks .fc .esgl{white-space:normal;font-size:1.5vh}
+#stocks .fc .w{font-size:4.6vh!important}
 </style>
 </head>
 <body>
@@ -406,7 +408,7 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
 <section class="slide" data-spk="1" data-bud="60">
  <div class="kick">What we bought</div>
  <h2>The five stocks we chose to buy</h2>
- <p class="sub">One stock from each of five sectors. We compare each with its main competitor on the next slides. ESG notes: Refinitiv (LSEG). <span class="gold">Click a card to see its stock profile.</span></p>
+ <p class="sub">One stock from each of five sectors. We compare each with its main competitor on the next slides. <span class="gold">Click a card to see its stock profile.</span></p>
  <div class="row grow flips" id="stocks" style="margin-top:2.4vh;min-height:0"></div>
 </section>
 
@@ -906,14 +908,14 @@ const fs=h=>Math.max(11,Math.min(h*0.032,22));
 const grow=(r,attr,val,delay)=>setTimeout(()=>{r.style.transition='all .9s';for(const k in attr)r.setAttribute(k,attr[k])},delay||60);
 
 /* --- 3 stocks: flip cards --- */
-const ESGL=['No sustainability report','Has a sustainability report','Strongest ESG of the five','Not rated by Refinitiv','Governance improving'];
-const WHY=['Strongest growth: ROE 14.9% → 48.5% since 2022.','Most stable: highest ROE and lowest beta (0.61).','Defensive, but debt is rising, so not 25%.','Strong results, but the price trend was still down.','41% net margin, but a short listing history.'];
+const ESGL=['Good governance, but no sustainability report and rising emissions.','Publishes a sustainability report, but board governance has weakened since 2022.','Our best ESG profile, led by patient care and improving governance.','A mostly independent board, but a small regulatory fine and no emissions data.','Governance improved fast since listing; little environmental disclosure.'];
+const WHY=['Strongest growth: ROE up to 48.5%.','Most stable: highest ROE and lowest beta (0.61).','Defensive, but debt is rising, so not 25%.','Strong results, but the price trend was still down.','41% net margin, but a short listing history.'];
 const ST=[
- ['Electrical Industries','Capital Goods','25%','Riyadh Cables','27% net margin, debt to equity down to 1.00, power-grid demand. Down a third since April while profits kept rising.',[1.139,'40.0%','13%','27.4%','19.8','1.00','2,419 @ 10.38','SAR 0','SAR 25,097.85']],
+ ['Electrical Industries','Capital Goods','25%','Riyadh Cables','Power-grid demand and a 27% margin; down a third since April while profits rose.',[1.139,'40.0%','13%','27.4%','19.8','1.00','2,419 @ 10.38','SAR 0','SAR 25,097.85']],
  ['Jarir Marketing','Consumer Discretionary','25%','Extra','About 2.5× Extra\'s return on equity, low beta, cash sales and quarterly dividends.',[0.613,'18.8%','17%','9.2%','14.6','1.51','1,547 @ 16.24','SAR 464.10','SAR 25,130.30']],
  ['Dr. Sulaiman Al Habib','Health Care','20%','Mouwasat','Sector leader with defensive demand; profits still growing. Debt rising, so a smaller weight.',[0.895,'23.3%','22%','17.5%','37.5','1.75','95 @ 208.31','SAR 130.15','SAR 19,789.64']],
  ['GO Telecom','Telecom','15%','STC','Revenue growth about 45% a year, debt almost gone, cheaper than STC on P/E.',[0.941,'39.4%','7%','13.5%','11.3','0.75','217 @ 69.09','SAR 0','SAR 14,992.96']],
- ['SAL Saudi Logistics','Transportation','15%','Saudi Ground Services','The Kingdom\'s largest air-cargo handler, 41% net margin and 43% return on equity.',[1.086,'31.3%','20%','40.9%','18.4','1.30','98 @ 152.95','SAR 212.66','SAR 14,988.75']]];
+ ['SAL Saudi Logistics','Transportation','15%','Saudi Ground Services','The largest air-cargo handler: 41% net margin, 43% ROE.',[1.086,'31.3%','20%','40.9%','18.4','1.30','98 @ 152.95','SAR 212.66','SAR 14,988.75']]];
 document.getElementById('stocks').innerHTML=ST.map((s,i)=>{const b=s[5],r=X.stock_r[KEYS[i]];return `<div class="flip" tabindex="0"><div class="in">
  <div class="fc card"><div class="sec">${s[1]}</div><div class="nm">${s[0]}</div><div class="esgl"><span>ESG</span>${ESGL[i]}</div><div class="w gold">${s[2]}</div><div class="why">${WHY[i]}</div><div class="bar"><i style="width:${parseInt(s[2])*4}%"></i></div><p class="cdesc">${s[4]}</p><div class="kv"><span>Main competitor</span><b style="font-size:1.8vh">${s[3]}</b></div><div class="kv"><span>Shares @ price</span><b style="font-size:1.8vh;white-space:nowrap">${b[6]}</b></div><div class="kv"><span>Total cost</span><b style="font-size:1.8vh;white-space:nowrap">${b[8]}</b></div><div class="hintc" style="margin-top:1vh">Click for stock profile ↻</div></div>
  <div class="fc card bk"><div class="sec">${s[1]}<span class="sp">Stock profile</span></div><div class="nm">${s[0]}</div>
