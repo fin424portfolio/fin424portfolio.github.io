@@ -348,6 +348,12 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
 @media (max-width:820px){.ta-grid{grid-template-columns:1fr;grid-template-rows:none}.ta-mini{height:auto}.ta-leg p{font-size:3.2vw}.esg{font-size:2.8vw}.esgp{font-size:2.6vw}.gr{min-width:9vw}}
 .esg td.esgp,.esg th:last-child{text-align:left}
 @media (max-width:820px){#pfTabs{flex-wrap:wrap}#pfTabs button{flex:1 1 22%}#taTabs{flex-wrap:wrap}#taTabs button{flex:1 1 28%}}
+
+.pfw{display:flex;align-items:center;justify-content:space-between;gap:1vw;flex-wrap:wrap}
+.esgc{font-size:1.6vh;color:var(--mut);display:inline-flex;align-items:center;gap:.5vw}
+.esgc .gr{min-width:0;padding:.2vh .6vw;font-size:1.6vh}.esgc small{font-size:1.4vh}
+.hm .gr{min-width:0;padding:.2vh .5vw;font-size:1.6vh}
+@media (max-width:820px){.esgc,.esgc .gr{font-size:2.8vw}.esgc small{font-size:2.5vw}}
 </style>
 </head>
 <body>
@@ -382,7 +388,7 @@ table.riskT{font-size:2.35vh}table.riskT td{padding:1.5vh .6vw}
 
 <!-- 5 COMPANY PROFILES (tabs) -->
 <section class="slide" data-spk="1" data-bud="100">
- <div class="kick">Company profiles · ratios 2022–2025 · ours vs main competitor · ESG</div>
+ <div class="kick">Company profiles · ratios 2022–2025 · ours vs main competitor</div>
  <h2 id="pfH">Our five companies against their main competitors</h2>
  <div class="tabs pftabs" id="pfTabs"></div>
  <div class="grow" id="pfBody" style="min-height:0;display:flex"></div>
@@ -941,30 +947,30 @@ const fmtR=(t,v)=>t=='pct'?(v*100).toFixed(1)+'%':t=='x'?v.toFixed(2)+'×':t=='d
 const win=(p,j)=>RAT[j][2]?p.v[j][0]>p.v[j][1]:p.v[j][0]<p.v[j][1];
 const wins=p=>RAT.reduce((a,_,j)=>a+(win(p,j)?1:0),0);
 
-const HIST={EIC:{0:[.149,.270,.425],1:[.088,.129,.202],4:[1.47,1.55,1.87],5:[1.65,1.55,1.06],6:[6.7,7.6,13.5],7:[11.1,15.72,20.05]},
- JARIR:{0:[.538,.549,.558],1:[.103,.092,.092],4:[1.38,1.41,1.35],5:[1.36,1.32,1.45],6:[25.0,22.1,20.3],7:[18.56,19.21,15.60]},
- HABIB:{0:[.270,.302,.304],1:[.199,.215,.207],4:[1.61,1.25,1.28],5:[1.06,1.33,1.70],6:[34.4,29.9,14.5],7:[46.77,48.58,42.39]},
- GO:{0:[.366,.348,.280],1:[.067,.192,.150],4:[.61,1.30,1.34],5:[6.64,1.45,1.11],6:[9.1,36.7,59.9],7:[12.46,16.37,14.32]},
- SAL:{0:[.338,.413,.472],1:[.296,.350,.405],4:[3.92,4.32,4.06],5:[2.06,1.66,1.31],6:[5.7,6.7,9.5],7:[null,30.51,30.55]}};
+const HIST={EIC:{2:[.637,.822,1.018],3:[158.9,130.7,113.7],0:[.149,.270,.425],1:[.088,.129,.202],4:[1.47,1.55,1.87],5:[1.65,1.55,1.06],6:[6.7,7.6,13.5],7:[11.1,15.72,20.05]},
+ JARIR:{2:[2.206,2.578,2.485],3:[7.5,7.6,6.0],0:[.538,.549,.558],1:[.103,.092,.092],4:[1.38,1.41,1.35],5:[1.36,1.32,1.45],6:[25.0,22.1,20.3],7:[18.56,19.21,15.60]},
+ HABIB:{2:[.660,.602,.545],3:[32.6,27.4,38.5],0:[.270,.302,.304],1:[.199,.215,.207],4:[1.61,1.25,1.28],5:[1.06,1.33,1.70],6:[34.4,29.9,14.5],7:[46.77,48.58,42.39]},
+ GO:{2:[.711,.743,.883],3:[124.2,99.0,88.5],0:[.366,.348,.280],1:[.067,.192,.150],4:[.61,1.30,1.34],5:[6.64,1.45,1.11],6:[9.1,36.7,59.9],7:[12.46,16.37,14.32]},
+ SAL:{2:[.372,.443,.506],3:[69.7,97.9,107.3],0:[.338,.413,.472],1:[.296,.350,.405],4:[3.92,4.32,4.06],5:[2.06,1.66,1.31],6:[5.7,6.7,9.5],7:[null,30.51,30.55]}};
 const ESG=[['Al Habib','FY2025','B','B−','B+','B+','The strongest ESG profile in the portfolio'],
  ['Jarir','FY2024','C','C−','C−','C','Publishes a sustainability report; governance fell from B to C'],
  ['Electrical Ind.','FY2024','C−','D−','C−','B','No sustainability report; emissions rose with production'],
  ['SAL','FY2024','D+','D','D+','B−','Listed in late 2023; governance improved from D to B−'],
  ['GO Telecom','–','Not rated','–','–','–','6 of 9 directors are independent; fined SAR 178,000 by the regulator']];
-const gcls=g=>g[0]=='A'?'gA':g[0]=='B'?'gB':g[0]=='C'?'gC':g[0]=='D'?'gD':'gN';
+const ESGK={EIC:2,JARIR:1,HABIB:0,GO:4,SAL:3};const gcls=g=>g[0]=='A'?'gA':g[0]=='B'?'gB':g[0]=='C'?'gC':g[0]=='D'?'gD':'gN';
 function pfESG(){return `<div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0"><table class="t esg"><tr><th>Company</th><th>Year</th><th>ESG score</th><th>Environment</th><th>Social</th><th>Governance</th><th>Main point</th></tr>
  ${ESG.map(e=>`<tr><td><b>${e[0]}</b></td><td class="mut">${e[1]}</td>${[2,3,4,5].map(k=>`<td><span class="gr ${gcls(e[k])}">${e[k]}</span></td>`).join('')}<td class="esgp">${e[6]}</td></tr>`).join('')}</table>
  <div class="ta-note" style="margin-top:2.2vh"><b>Result.</b> No ESG issue changed our decision. None of the four rated companies has an ESG controversy (all score A+ on controversies). Low scores come mostly from limited disclosure. Source: LSEG ESG scores, A+ (best) to D−.</div></div>`}
 function pfOverview(){const col=v=>v>=0?C.green:C.red;
- return `<div class="card pfhm" style="flex:1;display:flex;flex-direction:column;min-height:0"><table class="t hm"><tr><th>Company vs competitor</th>${RAT.map(r=>`<th>${r[0].replace(' (lower = cheaper)','')}</th>`).join('')}<th>Wins</th><th>6-week return</th></tr>
- ${PF.map((p,i)=>`<tr data-i="${i+1}"><td><b>${p.us}</b> <span class="mut">vs ${p.them}</span></td>${RAT.map((r,j)=>`<td class="${win(p,j)?'hw':'hl'}">${fmtR(r[1],p.v[j][0])}<small>${fmtR(r[1],p.v[j][1])}</small></td>`).join('')}<td class="hwins">${wins(p)}/8</td><td style="color:${col(X.stock_r[p.k])};font-weight:700">${fmtP(X.stock_r[p.k])}</td></tr>`).join('')}</table>
- <p class="mut pfnote">Each cell: our company (large) and its competitor (small). Green = ours is better, red = the competitor is better. For collection period, debt to equity and P/E, lower is better. Click a row for the full profile. Source: annual reports, FIN424 Group 7 Supporting Analysis.xlsx.</p></div>`}
+ return `<div class="card pfhm" style="flex:1;display:flex;flex-direction:column;min-height:0"><table class="t hm"><tr><th>Company vs competitor</th>${RAT.map(r=>`<th>${r[0].replace(' (lower = cheaper)','')}</th>`).join('')}<th>Wins</th><th>ESG</th><th>6-week return</th></tr>
+ ${PF.map((p,i)=>`<tr data-i="${i+1}"><td><b>${p.us}</b> <span class="mut">vs ${p.them}</span></td>${RAT.map((r,j)=>`<td class="${win(p,j)?'hw':'hl'}">${fmtR(r[1],p.v[j][0])}<small>${fmtR(r[1],p.v[j][1])}</small></td>`).join('')}<td class="hwins">${wins(p)}/8</td><td><span class="gr ${gcls(ESG[ESGK[p.k]][2])}">${ESG[ESGK[p.k]][2]=='Not rated'?'n/r':ESG[ESGK[p.k]][2]}</span></td><td style="color:${col(X.stock_r[p.k])};font-weight:700">${fmtP(X.stock_r[p.k])}</td></tr>`).join('')}</table>
+ <p class="mut pfnote">Each cell: our company (large) and its competitor (small). Green = ours is better, red = the competitor is better. For collection period, debt to equity and P/E, lower is better. ESG: LSEG score (A+ best to D−); none of our companies has an ESG controversy, and low scores mostly reflect limited disclosure. Click a row for the full profile. Source: annual reports, FIN424 Group 7 Supporting Analysis.xlsx.</p></div>`}
 function pfCompany(p){const r=X.stock_r[p.k],c=X.comp_r[p.k],s=X.sec_r[p.k];const col=v=>v>=0?C.green:C.red;
- return `<div class="card tbl pft"><div class="pfw">${p.us} wins <b>${wins(p)} of 8</b> ratios against ${p.them}</div><table class="t pfh"><tr><th>Ratio</th><th class="hy">2022</th><th class="hy">2023</th><th class="hy">2024</th><th>${p.us} 2025</th><th>${p.them} 2025</th></tr>${RAT.map((x,j)=>{const h=(HIST[p.k]||{})[j];return `<tr><td>${x[0]}</td>${[0,1,2].map(y=>`<td class="hy">${h&&h[y]!=null?fmtR(x[1],h[y]):'–'}</td>`).join('')}<td class="${win(p,j)?'win':'lose'}">${fmtR(x[1],p.v[j][0])}</td><td class="${win(p,j)?'lose':'win'}">${fmtR(x[1],p.v[j][1])}</td></tr>`}).join('')}</table><div class="mut pfhn">2022–2024: our company only. The competitor is shown for 2025.</div></div>
+ return `<div class="card tbl pft"><div class="pfw"><span>${p.us} wins <b>${wins(p)} of 8</b> ratios against ${p.them}</span>${(e=>`<span class="esgc">ESG <span class="gr ${gcls(e[2])}">${e[2]}</span>${e[3]!='–'?`<small>E ${e[3]} · S ${e[4]} · G ${e[5]}</small>`:''}</span>`)(ESG[ESGK[p.k]])}</div><table class="t pfh"><tr><th>Ratio</th><th class="hy">2022</th><th class="hy">2023</th><th class="hy">2024</th><th>${p.us} 2025</th><th>${p.them} 2025</th></tr>${RAT.map((x,j)=>{const h=(HIST[p.k]||{})[j];return `<tr><td>${x[0]}</td>${[0,1,2].map(y=>`<td class="hy">${h&&h[y]!=null?fmtR(x[1],h[y]):'–'}</td>`).join('')}<td class="${win(p,j)?'win':'lose'}">${fmtR(x[1],p.v[j][0])}</td><td class="${win(p,j)?'lose':'win'}">${fmtR(x[1],p.v[j][1])}</td></tr>`}).join('')}</table><div class="mut pfhn">2022–2024: our company only. The competitor is shown for 2025.</div></div>
  <div class="cards"><div class="card"><h4>Why we bought</h4><p>${p.why}</p></div><div class="card"><h4>Watch point</h4><p>${p.watch}</p></div>
  <div class="card"><h4>Six weeks later · price return</h4><div class="trip"><div><span>${p.us}</span><b style="color:${col(r)}">${fmtP(r)}</b></div><div><span>${p.them}</span><b style="color:${col(c)}">${fmtP(c)}</b></div><div><span>Sector index</span><b style="color:${col(s)}">${fmtP(s)}</b></div></div><p class="mut pfnews">${p.news}</p></div></div>`}
 function pfShow(i){document.querySelectorAll('#pfTabs button').forEach((b,k)=>b.classList.toggle('act',k==i));const body=document.getElementById('pfBody');
- const isE=i==PF.length+1;body.classList.toggle('prof',i>0&&!isE);body.innerHTML=isE?pfESG():i?pfCompany(PF[i-1]):pfOverview();document.getElementById('pfH').textContent=isE?'ESG: no controversies, but limited disclosure':i?PF[i-1].h:'Our five companies against their main competitors';
+ const isE=false;body.classList.toggle('prof',i>0&&!isE);body.innerHTML=isE?pfESG():i?pfCompany(PF[i-1]):pfOverview();document.getElementById('pfH').textContent=isE?'ESG: no controversies, but limited disclosure':i?PF[i-1].h:'Our five companies against their main competitors';
  if(!i)body.querySelectorAll('tr[data-i]').forEach(t=>t.onclick=()=>pfShow(+t.dataset.i))}
 
 const TA=[
@@ -999,7 +1005,7 @@ function taShow(i){document.querySelectorAll('#taTabs button').forEach((b,k)=>b.
 document.getElementById('taTabs').innerHTML=['All five',...TA.map(t=>t.n),'Summary'].map(t=>`<button>${t}</button>`).join('');
 document.querySelectorAll('#taTabs button').forEach((b,i)=>b.onclick=()=>taShow(i));taShow(0);
 
-document.getElementById('pfTabs').innerHTML=['Overview',...PF.map(p=>p.us),'ESG'].map((t,i)=>`<button>${t}</button>`).join('');
+document.getElementById('pfTabs').innerHTML=['Overview',...PF.map(p=>p.us)].map((t,i)=>`<button>${t}</button>`).join('');
 document.querySelectorAll('#pfTabs button').forEach((b,i)=>b.onclick=()=>pfShow(i));pfShow(0);
 
 /* --- correlation heatmap --- */
